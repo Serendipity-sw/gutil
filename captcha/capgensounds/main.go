@@ -28,7 +28,7 @@ func writeVar(w io.Writer, b []byte, prefix string) {
 		if i == 11 {
 			fmt.Fprintf(w, "\n")
 			if j != len(b)-1 {
-				fmt.Fprintf(w, prefix)
+				fmt.Fprint(w, prefix)
 			}
 			i = 0
 		} else {
