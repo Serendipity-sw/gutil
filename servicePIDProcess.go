@@ -65,7 +65,7 @@ func CheckPid(pidFileStr string) bool {
 	}
 	pid, err := strconv.Atoi(string(buf))
 	if err != nil {
-		panic(fmt.Sprintf("Convert pid %s failed: %s\n", pid, err.Error()))
+		panic(fmt.Sprintf("Convert pid %q failed: %s\n", strings.TrimSpace(string(buf)), err.Error()))
 	}
 	// 进程是否存在
 	exist := isProcessExist(pid)
